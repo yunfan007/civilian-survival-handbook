@@ -5,6 +5,8 @@
 ![pages](https://img.shields.io/badge/pages-1087-8a8a8a)
 ![built%20with](https://img.shields.io/badge/built%20with-XeLaTeX-2f7d5d)
 
+**下载**：[最新发行版](https://github.com/yunfan007/civilian-survival-handbook/releases/latest) · 单文件版 PDF 与 TeX，一个文件装下整本书。
+
 > 停电第三天，冰箱里的冰化成一摊水，水龙头拧开只有一声空响。楼下有人敲门，说来借点水。
 >
 > 你不知道该不该开。
