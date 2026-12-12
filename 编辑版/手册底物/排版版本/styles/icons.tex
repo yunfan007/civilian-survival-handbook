@@ -1,0 +1,119 @@
+% ============================================================
+%  icons.tex — 统一矢量图标体系(TikZ 线性风格)
+%  风格规范: 等线宽圆角线性图标, 随文取色(\color 控制)
+%  可选参数 [尺寸], 默认 1em
+% ============================================================
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+
+% ---- 图标绘制约定: 在 (-0.5,-0.5)-(0.5,0.5) 视框内作画 ----
+\tikzset{
+  iconline/.style={line width=1.1pt,line cap=round,line join=round},
+}
+
+% 俱乐部会标: 帆船造型(位图素材, 由 tools/make_logo.py 从
+% Dfrisc俱乐部会标.jpg 去白底生成, 见 assets/)。
+% 三个版本对应三种底色, 不可混用:
+%   \periscEmblem      原色透明 —— 白纸(扉页、版权页)
+%   \periscEmblemLight 白色描边 —— 深底(封面、册分部页), 否则深蓝船体
+%                      会与藏青底糊成一片
+%   \periscEmblemMono  灰单色 —— 页眉小尺寸, 与灰字行同调
+% 参数为会标高度, 默认 2em。
+\newcommand{\periscEmblem}[1][2em]{%
+  \includegraphics[height=#1]{logo.png}}
+\newcommand{\periscEmblemLight}[1][2em]{%
+  \includegraphics[height=#1]{logo-outline.png}}
+\newcommand{\periscEmblemMono}[1][1.15em]{%
+  \includegraphics[height=#1]{logo-mono.png}}
+
+% 一、指南针(方法论册)
+\newcommand{\iconCompass}[1][2em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline] (0,0) circle (0.82);
+  \draw[iconline] (0,0) circle (0.62);
+  \fill (0,0.50) circle (0.05);
+  \draw[iconline,fill] (0.02,-0.10) -- (0.40,-0.44) -- (0.10,-0.06) -- cycle;
+  \draw[iconline] (-0.02,0.10) -- (-0.40,0.44) -- (-0.10,0.06) -- cycle;
+\end{tikzpicture}}
+
+% 二、居所(日常册)
+\newcommand{\iconHouse}[1][2em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline] (-0.72,0.02) -- (0,-0.66) -- (0.72,0.02);
+  \draw[iconline] (-0.56,-0.10) -- (-0.56,-0.72) -- (0.56,-0.72) -- (0.56,-0.10);
+  \draw[iconline] (-0.16,-0.72) -- (-0.16,-0.36) -- (0.16,-0.36) -- (0.16,-0.72);
+  \draw[iconline] (0.26,-0.50) circle (0.05);
+\end{tikzpicture}}
+
+% 三、风暴(重灾册)
+\newcommand{\iconDisaster}[1][2em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline] (-0.55,-0.10) arc (180:80:0.55 and 0.42);
+  \draw[iconline] (-0.55,-0.10) arc (180:260:0.55 and 0.42);
+  \draw[iconline] (-0.10,-0.48) arc (280:80:0.42 and 0.38);
+  \draw[iconline] (0.32,-0.10) -- (0.32,0.18);
+  \draw[iconline] (0.32,0.34) arc (0:180:0.32 and 0.24);
+  \draw[iconline,line width=1.3pt] (0.02,-0.10) -- (-0.12,-0.36) -- (0.04,-0.36) -- (-0.10,-0.64);
+\end{tikzpicture}}
+
+% 四、盾牌(动乱册)
+\newcommand{\iconShield}[1][2em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline] (0,0.72) -- (0.56,0.50) -- (0.56,-0.06)
+        arc (0:-180:0.56 and 0.62) -- (-0.56,0.50) -- cycle;
+  \draw[iconline] (-0.18,0.02) -- (-0.02,-0.16) -- (0.26,0.16);
+\end{tikzpicture}}
+
+% 五、崩解齿轮(崩溃册)
+\newcommand{\iconCollapse}[1][2em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline] (0,0) circle (0.40);
+  \draw[iconline] (0,0) circle (0.16);
+  \foreach \a in {0,45,...,315}
+    \draw[iconline] (\a:0.40) -- (\a:0.60);
+  \draw[iconline,line width=1.6pt] (0.15,0.52) -- (0.46,0.72);
+  \draw[iconline,line width=1.6pt] (0.40,0.28) -- (0.72,0.40);
+\end{tikzpicture}}
+
+% 六、放大镜(跨册通用)
+\newcommand{\iconCross}[1][2em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline] (-0.08,0.16) circle (0.50);
+  \draw[iconline] (0.28,-0.20) -- (0.66,-0.58);
+  \draw[iconline] (-0.26,0.14) -- (0.10,-0.22);
+  \draw[iconline] (-0.26,-0.22) -- (0.10,0.14);
+\end{tikzpicture}}
+
+% 七、新芽(重建册)
+\newcommand{\iconRebuild}[1][2em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline] (0,0.66) -- (0,-0.20);
+  \draw[iconline] (0,0.30) .. controls (-0.16,0.18) and (-0.36,0.16) .. (-0.48,-0.06)
+        .. controls (-0.26,-0.08) and (-0.08,0.02) .. (0,0.30);
+  \draw[iconline] (0,0.14) .. controls (0.16,0.02) and (0.36,0.00) .. (0.48,-0.22)
+        .. controls (0.26,-0.24) and (0.08,-0.14) .. (0,0.14);
+  \draw[iconline] (-0.66,-0.50) -- (0.66,-0.50);
+\end{tikzpicture}}
+
+% 警示三角(警示框)
+\newcommand{\iconWarn}[1][1.1em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline,line width=1.2pt] (0,0.62) -- (0.68,-0.52) -- (-0.68,-0.52) -- cycle;
+  \draw[iconline,line width=1.4pt] (0,0.28) -- (0,-0.16);
+  \fill (0,-0.36) circle (0.055);
+\end{tikzpicture}}
+
+% 技能卡(章末技能卡标注)
+\newcommand{\iconCard}[1][1.1em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \draw[iconline,rounded corners=2pt] (-0.62,0.44) rectangle (0.62,-0.44);
+  \draw[iconline] (-0.62,0.10) -- (0.62,0.10);
+  \fill (0.34,0.27) circle (0.055);
+  \draw[iconline] (-0.40,-0.10) -- (0.40,-0.10);
+  \draw[iconline] (-0.40,-0.28) -- (0.16,-0.28);
+\end{tikzpicture}}
+
+% 金色菱形标记(标题装饰)
+\newcommand{\golddot}[1][0.35em]{%
+\begin{tikzpicture}[x=1cm, y=1cm, baseline=-0.1em, scale=#1/1em]
+  \fill (0,0) ++(0:0.5) ++(90:0.5) ++(180:0.5) ++(270:0.5) -- cycle;
+\end{tikzpicture}}
