@@ -1,0 +1,9 @@
+# 默认按文本处理，统一换行，避免 Windows/Linux 混用产生整篇 diff
+* text=auto
+*.md text
+*.tex text
+*.py text
+*.ps1 text
+*.png binary
+*.jpg binary
+*.pdf binary

@@ -1,0 +1,151 @@
+﻿% ============================================================
+%  boxes.tex — 册分部页、册导语、警示框、技能卡框、引述样式
+% ============================================================
+
+% 册图标键名分发
+\csdef{iconpart@compass}{\iconCompass}
+\csdef{iconpart@house}{\iconHouse}
+\csdef{iconpart@disaster}{\iconDisaster}
+\csdef{iconpart@shield}{\iconShield}
+\csdef{iconpart@unrest}{\iconShield}
+\csdef{iconpart@collapse}{\iconCollapse}
+\csdef{iconpart@cross}{\iconCross}
+\csdef{iconpart@rebuild}{\iconRebuild}
+
+% ---- 册分部页: 上部藏青色带 + 白色册名, 下部册图标 ----
+% 与封面同理, 用 eso-pic 背景层 + 绝对坐标(mm), 第一次编译即到位。
+% 册号由 part 计数器驱动(与 \thepart、PDF 书签同源), 不另设计数器。
+% 色带下沿 178.2mm = 297 × (1 − 0.40)
+\newcommand{\bookpartpage}[2]{%
+  \clearpage
+  \thispagestyle{empty}%
+  \refstepcounter{part}%
+  \bookmarkpart{#1}%
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[x=1mm, y=1mm]
+      % 顶部色带与金色分界线
+      \fill[inkdark] (0,178.2) rectangle (210,297);
+      \fill[gold] (0,176.4) rectangle (210,178.2);
+      % 会标
+      \node at (105,266.4) {\periscEmblemLight[6em]};
+      % 册号与册名
+      \node[text=gold] at (105,240)
+        {\fontsize{17}{20}\selectfont\yahei 第\zhnumber{\arabic{part}}册};
+      \node[text=white] at (105,212.4)
+        {\fontsize{40}{48}\selectfont\yahei\bfseries #1};
+      % 下部册图标: 图标自带外圆, 再套圆盘会叠成同心圆, 故只压淡单色。
+      % 注意图标宏的尺寸参数实际以 cm 为基准(见 icons.tex), 3.2 → 外圆约 5cm
+      \node at (105,109.9) {\color{primary!32}\csuse{iconpart@#2}[3.2em]};
+      % 底部署名
+      \node[text=graytx] at (105,16.3)
+        {\kaishu\fontsize{12}{16}\selectfont Dfrisc俱乐部文艺工作团\quad 编};
+    \end{tikzpicture}}%
+  \null
+  \clearpage
+}
+
+% ---- 册导语页 ----
+\newcommand{\bookpartintro}[1]{%
+  \clearpage
+  \thispagestyle{plain}%
+  \vspace*{0.5cm}%
+  \begin{center}
+    {\color{gold}\rule{1.5em}{2pt}}{\quad\large\heiti\color{primary} 册导语\quad}{\color{gold}\rule{1.5em}{2pt}}
+  \end{center}
+  \vspace{6pt}
+  \input{chapters/#1}%
+}
+
+% ---- 册导语正文环境 ----
+\newenvironment{bookintro}
+  {\begin{tcolorbox}[enhanced, breakable, blanker,
+      borderline west={2.6pt}{0pt}{gold},
+      left=14pt, right=6pt, top=6pt, bottom=6pt]
+   \kaishu\fontsize{11}{20}\selectfont\color{inkdark}}
+  {\end{tcolorbox}}
+
+% ============================================================
+%  框编号 —— 手册第七级"框"
+%  章(subsection)内连续编号, 形如 1-1-1-1: 章号 + 框序。
+%  计数器挂在 subsection 上, 每进入新章自动归零。
+%  警示框与技能卡框共用同一计数器, 因为它们同属"框"这一级,
+%  混编后读者按"框 1-1-1-3"能在书里唯一定位。
+% ============================================================
+\newcounter{boxno}[subsection]
+\renewcommand{\theboxno}{\thesubsection-\arabic{boxno}}
+
+% ---- 警示框 ----
+% 商业书的提示框讲究"轻"：不铺满色块，只用左侧一道砖红竖线和红色小标题，
+% 正文仍在白底上按正常行距排，读者不至于每隔两页撞上一块红砖。
+% title after break: breakable 的框跨页后, 第二页默认没有标题栏,
+% 读者翻到续页会不知道这是什么框, 故补"警示（续）"。
+\newenvironment{warnbox}{%
+  \refstepcounter{boxno}%
+  % 书签层级取 3(与"节"同级、章的直接子层): 本书实际书签层级为
+  % 部0/卷1/章2/节3, 框若固定写 4, 在"章下无节"的章里会与章(2)相差 2,
+  % hyperref 每次都要"level fixed"并告警; 落在 3 则无论前邻是章还是节都不跳级。
+  \pdfbookmark[3]{框 \theboxno · 警示}{bx-\theboxno}%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=white, colframe=rulegray!85,
+    boxrule=0.4pt, arc=0pt, sharp corners,
+    borderline west={2.8pt}{0pt}{warnred},
+    left=12pt, right=10pt, top=6pt, bottom=7pt,
+    title={\textcolor{warnred}{\iconWarn[1.0em]\hspace{0.45em}{\heiti 警　示}}\hfill
+           {\normalfont\footnotesize\color{graytx}框\,\theboxno}},
+    title after break={\textcolor{warnred}{\iconWarn[1.0em]\hspace{0.45em}{\heiti 警示（续）}}\hfill
+           {\normalfont\footnotesize\color{graytx}框\,\theboxno}},
+    fonttitle=\heiti,
+    coltitle=warnred, colbacktitle=warnlt!55,
+    before skip=13pt, after skip=13pt,
+  ]%
+  \small
+}{%
+  \end{tcolorbox}%
+}
+
+% ---- 章末技能卡: 不再是表格, 也不再是色块框 ----
+% 315 张卡、每张近二十个字段, 若照表格排, 全书就像夹了 315 张数据库截屏。
+% 这里改成正文式: 一道细线压头, 卡号卡名一行, 再一道细线, 下面用
+% 两三段连贯文字把字段串起来 ("适用：…；触发：…；禁用：…。"),
+% 字段名做行内小标签。信息一条不少, 版面却与章节正文同一种读法,
+% 跨页时自然断开, 不需要"续卡"标题栏。
+\newcommand{\skillkey}[1]{{\heiti\color{primary}#1：}}
+% 细线用零行距的段落画, 否则 \rule 会带一整行 \baselineskip,
+% 两条线之间凭空多出十几个毫米的空白。
+\newcommand{\hairrule}[1]{{\baselineskip=0pt\parskip=0pt\noindent
+  \color{rulegray}\rule{\linewidth}{#1}\par}}
+
+\newenvironment{skillcard}[1]{%
+  \par\needspace{3\baselineskip}\addvspace{13pt}\nobreak
+  \refstepcounter{boxno}%
+  \pdfbookmark[3]{框 \theboxno · 技能卡}{bx-\theboxno}%
+  \hairrule{0.9pt}\nobreak
+  \vspace{4pt}%
+  \noindent{\footnotesize\heiti\color{primary}技\hspace{1pt}能\hspace{1pt}卡}%
+  \hspace{7pt}{\small\heiti\color{inkdark}#1}%
+  \hfill{\footnotesize\color{graytx}框\,\theboxno}\par\nobreak
+  \vspace{3pt}%
+  \hairrule{0.3pt}\nobreak
+  \vspace{4pt}%
+  \footnotesize
+}{%
+  \par\vspace{3pt}%
+  \hairrule{0.9pt}%
+  \addvspace{11pt}%
+}
+
+\newcommand{\skillpara}[2]{%
+  \par\addvspace{2.5pt}%
+  \noindent #2\par}
+
+% 兼容旧写法(正文里若还有单条字段, 按同样口径排一行)
+\newcommand{\skillfield}[2]{%
+  \par\addvspace{2pt}\noindent{\skillkey{#1}}#2\par}
+
+% ---- 正文引述 ----
+\newenvironment{handquote}
+  {\begin{tcolorbox}[enhanced, breakable, blanker,
+      borderline west={2.2pt}{0pt}{rulegray},
+      left=12pt, right=4pt, top=3pt, bottom=3pt, before skip=8pt, after skip=8pt]}
+  {\end{tcolorbox}}

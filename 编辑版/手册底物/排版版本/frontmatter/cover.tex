@@ -1,0 +1,49 @@
+% ============================================================
+%  cover.tex — 封面
+%  用 eso-pic 的背景层 + 绝对坐标(纸张左下角为原点, 单位 mm)绘制。
+%  这样第一次编译就位, 不依赖上一轮 .aux 的页面锚点。
+%  纸张 A4: 210 × 297 mm
+% ============================================================
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    % 满版深色底
+    \fill[inkdark] (0,0) rectangle (210,297);
+
+    % 金色双细框
+    \draw[gold, line width=1.4pt] (11,11) rectangle (199,286);
+    \draw[gold!65, line width=0.5pt] (13.5,13.5) rectangle (196.5,283.5);
+
+    % 会标(白描边版: 深蓝船体压在藏青底上需要一圈白边才立得住)
+    \node at (105,231) {\periscEmblemLight[8.6em]};
+
+    % 金色分隔短线
+    \draw[gold, line width=1.2pt] (94.5,199.5) -- (115.5,199.5);
+
+    % 书名: 字距略放宽, 六字标题在 54pt 下才不会挤成一团
+    \node[text=white] at (105,174.5)
+      {\fontsize{52}{62}\selectfont\yahei\bfseries 平民求生手册};
+
+    % 副题
+    \node[text=gold!85] at (105,155.5)
+      {\fontsize{11.5}{15}\selectfont\kaishu 日常·重灾·动乱·崩溃·重建};
+
+    % 版次标签: 细线小字, 压在副题下方, 起"出版物"而非"文稿"的观感
+    \node[text=white!55] at (105,142.5)
+      {\fontsize{8.5}{11}\selectfont\yahei 修 订 第 四 版};
+
+    % 署名区: 一条金线把书名区与署名区切开
+    \draw[gold!55, line width=0.5pt] (62,84) -- (148,84);
+    \node[text=white!92] at (105,72.5)
+      {\fontsize{14}{19}\selectfont\yahei Dfrisc俱乐部文艺工作团\quad 编著};
+    \node[text=gold!75] at (105,62.5)
+      {\fontsize{10}{13}\selectfont\kaishu 二〇二六年十二月};
+
+    % 角标: 书籍号与册数, 压在金框内侧左下
+    \node[text=white!40, anchor=south west] at (18.5,18.5)
+      {\fontsize{7.5}{10}\selectfont\yahei 931-26-001};
+    \node[text=white!40, anchor=south east] at (191.5,18.5)
+      {\fontsize{7.5}{10}\selectfont\yahei 全七册};
+  \end{tikzpicture}}
+\null
+\clearpage

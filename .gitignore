@@ -1,0 +1,40 @@
+# 编译产物
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.idx
+*.ind
+*.ilg
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+main.pdf
+
+# 生成的单文件工程
+编辑版/手册底物/排版版本/单文件版/
+
+# 成品输出
+产物/
+
+# 本地离线 LaTeX 工具链（体积过大，不入库）
+编辑版/工具/
+
+# 旧版许可文本（正式文本为根目录 LICENSE.md）
+编辑版/LICENSE.md
+
+# 临时文件
+~$*
+*.tmp
+*.bak
+*.swp
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

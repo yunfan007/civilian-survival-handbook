@@ -1,0 +1,68 @@
+% ============================================================
+%  平民求生手册
+%  Dfrisc俱乐部文艺工作团 编著
+%  编译: latexmk main.tex   (自动判断重跑次数)
+%     或 xelatex main.tex   连续三次
+% ============================================================
+% 本书必须用 XeLaTeX: 中文由 xeCJK 接管, 希腊字母靠 fontspec 单独挂字体,
+% 换成 pdfLaTeX / LuaLaTeX 会在 styles/layout.tex 的 \xeCJKDeclareCharClass
+% 处报 "Undefined control sequence"。与其让人对着那行猜, 不如在这里拦住。
+\RequirePackage{iftex}
+\RequireXeTeX
+
+\documentclass[fontset=windows, zihao=-4, UTF8, openany, a4paper]{ctexbook}
+
+\input{styles/colors}
+\input{styles/layout}
+\input{styles/icons}
+\input{styles/boxes}
+
+\raggedbottom
+
+% 章号按「部」连续编号, 不在每卷重头计。
+% ctexbook 的 subsection 计数器默认由 section 复位, 印出来就成了「每卷第一章」,
+% 与底稿「第十四部 第三十章」的编号、以及全书两千余处交叉引用全部对不上。
+% 这里解除 section 对 subsection 的复位, 再在每部(\chapter)开头手动清零,
+% 使章号严格等于源文档按部连续编定的章号。
+\counterwithout{subsection}{section}
+% \counterwithout 会顺手把 \thesubsection 重定义为纯阿拉伯数字, 中文的
+% 「第X章」前缀就丢了。这里按 ctex 的写法把它补回来。
+\renewcommand{\thesubsection}{第\chinese{subsection}章}
+\AddToHook{cmd/chapter/before}{\setcounter{subsection}{0}}
+
+% openany 已声明"章起新页但不补空白背面页", 但 \frontmatter / \mainmatter
+% 内部仍硬编码 \cleardoublepage, 会在版权页与目录之间插一张空白页
+% (实测第 4 页整页空白, 只有页眉页脚)。统一降级为 \clearpage。
+\let\cleardoublepage\clearpage
+
+\begin{document}
+
+% ---- 前置页(无页码) ----
+\pagenumbering{gobble}
+\input{frontmatter/cover}
+\input{frontmatter/titlepage}
+\input{frontmatter/copyright}
+\input{frontmatter/colophon}
+
+% ---- 目录(罗马页码) ----
+\frontmatter
+\pagestyle{plain}
+% 五级目录条目密集, 整体收小一号; part/chapter 条目的字号在
+% layout.tex 的 \l@part、\l@chapter 里另行指定, 不受此影响。
+\begingroup
+\small
+% 目录内容读的是上一轮写出的 .toc。首次编译时它还不存在, 目录会是
+% 整页空白——与其让人以为排版坏了, 不如直接把话说明白。
+\IfFileExists{\jobname.toc}{}{%
+  \noindent{\color{warnred}\heiti 【首次编译】目录与页码尚未生成，请再运行一次
+  xelatex（或 python build.py）。}\par\bigskip}
+\tableofcontents
+\endgroup
+\clearpage
+
+% ---- 正文(阿拉伯页码, 从 1 起) ----
+\mainmatter
+\pagestyle{mainstyle}
+\input{body}
+
+\end{document}
