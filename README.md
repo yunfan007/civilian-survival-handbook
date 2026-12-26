@@ -1,6 +1,6 @@
 # 平民求生手册
 
-![version](https://img.shields.io/badge/version-v1.0.0-1b3a5c)
+![version](https://img.shields.io/badge/version-v1.1.0-1b3a5c)
 ![license](https://img.shields.io/badge/license-DOCA%201.0-c9a227)
 ![pages](https://img.shields.io/badge/pages-1177-8a8a8a)
 ![built%20with](https://img.shields.io/badge/built%20with-XeLaTeX-2f7d5d)
